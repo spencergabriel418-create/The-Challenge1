@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>THE CHALLENGE — Gabriel Spencer</title>
+<style>
+:root{--bg:#090b18;--panel:#12172a;--panel2:#171e36;--line:#293253;--text:#f4f6ff;--muted:#9aa5c4;--blue:#5b8cff;--purple:#a56bff;--cyan:#54e3ff;--green:#52e0a0;--red:#ff637d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 38%),radial-gradient(ellipse at 90% 12%,#28184c 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:2px;font-size:14px}.brand span{color:var(--cyan)}.pill{border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:99px;font-size:12px}
+.hero{text-align:center;padding:48px 10px 30px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(42px,9vw,76px);line-height:.95;margin:15px 0 12px;letter-spacing:-3px}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#8d9bff,var(--purple));background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:520px;margin:0 auto 22px;line-height:1.6}.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:12px;color:var(--muted)}.stat b{color:white}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 2px 14px}.section-head h2{font-size:19px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.game{position:relative;text-align:left;background:linear-gradient(145deg,#171e36,#101426);border:1px solid var(--line);border-radius:19px;padding:19px;min-height:170px;color:var(--text);overflow:hidden;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#718aff;box-shadow:0 12px 35px #0005}.game:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-35px;top:-38px;background:var(--glow);filter:blur(3px);opacity:.18}.game .emoji{font-size:30px}.game h3{font-size:18px;margin:13px 0 5px}.game p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.game .best{display:inline-block;margin-top:13px;font-size:11px;color:#cbd5ff;background:#ffffff0c;padding:5px 8px;border-radius:7px}
+.footer{text-align:center;color:#687393;font-size:11px;margin-top:28px}
+.overlay{position:fixed;inset:0;background:#050713eF;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.overlay.show{display:flex}.modal{width:min(100%,520px);background:linear-gradient(160deg,#19213c,#0e1222);border:1px solid #38466f;border-radius:22px;padding:22px;box-shadow:0 25px 90px #000a;max-height:92vh;overflow:auto}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal h2{margin:0;font-size:23px}.close{border:1px solid var(--line);background:#ffffff0b;color:white;border-radius:10px;width:38px;height:38px;font-size:20px}.hint{color:var(--muted);font-size:13px;line-height:1.55}.arena{margin:18px 0;background:#090e20;border:1px solid #2b365b;border-radius:16px;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;position:relative;overflow:hidden}.action{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(100deg,var(--blue),var(--purple));color:white;font-weight:800;box-shadow:0 8px 25px #5b8cff35}.action:disabled{opacity:.45;cursor:not-allowed}.secondary{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#ffffff0b;color:white;font-weight:700}.rowbtn{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}.big{font-size:30px;font-weight:900}.muted{color:var(--muted)}.reaction-pad{width:100%;height:155px;border:0;border-radius:12px;color:white;background:#283451;font-size:21px;font-weight:900}.reaction-pad.wait{background:#8a293c}.reaction-pad.go{background:#147c62}.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(100%,300px)}.mem{aspect-ratio:1;border:1px solid #4b5a87;border-radius:13px;background:#202b4c}.mem.lit{background:linear-gradient(135deg,#5b8cff,#a56bff);box-shadow:0 0 25px #7c85ff88}.basket{font-size:65px;line-height:1}.scoreline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:12px}.target{position:absolute;border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(100deg,#55d9ff,#5b8cff);color:#06101d;font-weight:900;box-shadow:0 6px 20px #54e3ff55}
+@media(max-width:560px){.games{grid-template-columns:1fr}.game{min-height:145px}.hero{padding-top:38px}.wrap{padding-left:14px;padding-right:14px}.game h3{margin-top:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">⚡ THE <span>CHALLENGE</span></div><div class="pill">CREATED BY GABRIEL SPENCER</div></div>
+  <header class="hero">
+    <div class="eyebrow">THINK FAST. PLAY SMART. BEAT YOUR BEST.</div>
+    <h1>READY.<br><em>SET. GO.</em></h1>
+    <p>Four quick challenges. One goal: beat your personal best. Pick a game and see what you've got.</p>
+    <div class="stats"><div class="stat">🎮 <b>4</b> mini-games</div><div class="stat">🏆 <b id="totalBest">0</b> personal records</div><div class="stat">📱 Phone friendly</div></div>
+  </header>
+  <div class="section-head"><h2>Choose your challenge</h2><span>SELECT A GAME →</span></div>
+  <main class="games">
+    <button class="game" style="--glow:#54e3ff" onclick="openGame('reaction')"><div class="emoji">⚡</div><h3>Reaction Test</h3><p>Wait for green. Tap as fast as you can.</p><span class="best" id="best-reaction">BEST: —</span></button>
+    <button class="game" style="--glow:#ff9a55" onclick="openGame('basket')"><div class="emoji">🏀</div><h3>Basketball Shots</h3><p>Make as many shots as you can in 20 seconds.</p><span class="best" id="best-basket">BEST: —</span></button>
+    <button class="game" style="--glow:#a56bff" onclick="openGame('memory')"><div class="emoji">🧠</div><h3>Memory Grid</h3><p>Watch the pattern. Repeat it without a mistake.</p><span class="best" id="best-memory">BEST: —</span></button>
+    <button class="game" style="--glow:#52e0a0" onclick="openGame('button')"><div class="emoji">👆</div><h3>Catch the Button</h3><p>Tap the moving target as many times as possible.</p><span class="best" id="best-button">BEST: —</span></button>
+  </main>
+  <div class="footer">THE CHALLENGE · A GABRIEL SPENCER PROJECT · HAVE FUN & PLAY FAIR</div>
+</div>
+
+<div class="overlay" id="overlay">
+ <div class="modal">
+  <div class="modal-top"><h2 id="modalTitle">Challenge</h2><button class="close" onclick="closeGame()" aria-label="Close">×</button></div>
+  <p class="hint" id="instructions"></p>
+  <div class="scoreline"><span id="gameStatus">READY</span><span id="gameScore"></span></div>
+  <div class="arena" id="arena"><div><div class="big">Ready?</div><p class="hint">Press start when you're ready.</p><button class="action" onclick="startGame()">START CHALLENGE</button></div></div>
+  <div class="rowbtn"><button class="secondary" onclick="shareScore()">↗ Share challenge</button><button class="secondary" onclick="closeGame()">Back to games</button></div>
+  <p class="hint" id="result" style="text-align:center;margin-bottom:0"></p>
+ </div>
+</div>
+<script>
+const titles={reaction:'⚡ Reaction Test',basket:'🏀 Basketball Shots',memory:'🧠 Memory Grid',button:'👆 Catch the Button'};
+const instructions={reaction:'Tap the screen as soon as it turns green. Early taps do not count.',basket:'Tap SHOOT as many times as you can in 20 seconds. Each shot has a chance to score!',memory:'Watch the tiles light up, then repeat the sequence in the same order. Each round adds one tile.',button:'Tap the moving target as many times as possible in 15 seconds.'};
+let current='',timer=null,started=false,score=0,round=0,sequence=[],answer=[],phase='',reactionStart=0,deadline=0,shareText='Try THE CHALLENGE!';
+const $=id=>document.getElementById(id);
+function best(k){return Number(localStorage.getItem('challenge-best-'+k)||0)}
+function setBest(k,v){if(v>best(k))localStorage.setItem('challenge-best-'+k,v)}
+function refresh(){let n=0;['reaction','basket','memory','button'].forEach(k=>{let b=best(k);if(b)n++;$('best-'+k).textContent='BEST: '+(k==='reaction'?b+' ms':b);});$('totalBest').textContent=n}
+function openGame(k){clearInterval(timer);current=k;started=false;score=0;$('overlay').classList.add('show');$('modalTitle').textContent=titles[k];$('instructions').textContent=instructions[k];$('gameStatus').textContent='READY';$('gameScore').textContent='';$('result').textContent='';$('arena').innerHTML='<div><div class="big">Ready?</div><p class="hint">Press start when you are ready.</p><button class="action" onclick="startGame()">START CHALLENGE</button></div>'}
+function closeGame(){clearInterval(timer);$('overlay').classList.remove('show');refresh()}
+function startGame(){clearInterval(timer);started=true;score=0;$('result').textContent='';$('gameStatus').textContent='PLAYING';if(current==='reaction')reactionStartGame();if(current==='basket')basketStart();if(current==='memory')memoryStart();if(current==='button')buttonStart()}
+function finish(msg){clearInterval(timer);started=false;$('gameStatus').textContent='FINISHED';$('result').textContent=msg;shareText='I scored '+score+' in '+titles[current]+' on THE CHALLENGE. Can you beat me?';}
+function reactionStartGame(){phase='wait';$('gameScore').textContent='';$('arena').innerHTML='<button id="reactPad" class="reaction-pad wait">WAIT FOR GREEN…</button>';$('reactPad').onclick=()=>{if(phase==='wait'){phase='early';clearTimeout(timer);$('reactPad').textContent='TOO SOON!';$('reactPad').className='reaction-pad wait';finish('False start! Try again and wait for green.');}else if(phase==='go'){let ms=Math.round(performance.now()-reactionStart);score=ms;setBest('reaction',best('reaction')?Math.min(best('reaction'),ms):ms);$('reactPad').textContent=ms+' ms';$('reactPad').className='reaction-pad';finish('Your reaction time: '+ms+' milliseconds. '+(ms<250?'Super quick!':'Keep practicing!'));refresh();}};let delay=1500+Math.random()*3500;timer=setTimeout(()=>{if(!started)return;phase='go';reactionStart=performance.now();$('reactPad').className='reaction-pad go';$('reactPad').textContent='TAP NOW!';},delay)}
+function basketStart(){let left=20;score=0;$('gameScore').textContent='🏀 0 made';$('arena').innerHTML='<div><div class="basket">🏀</div><p class="hint">Get ready to shoot!</p><button class="action" id="shoot">SHOOT!</button><div class="hint" id="shotMsg">20 seconds</div></div>';$('shoot').onclick=()=>{if(!started)return;let made=Math.random()<.62; if(made)score++;$('gameScore').textContent='🏀 '+score+' made';$('shotMsg').textContent=made?['SWISH! 🔥','NICE SHOT!','BUCKET!'][Math.floor(Math.random()*3)]:'Missed! Next one!';};timer=setInterval(()=>{left--;$('shotMsg').textContent=left+' seconds left';if(left<=0){setBest('basket',score);finish('Time! You made '+score+' baskets. Play again to beat your best.');refresh();}},1000)}
+function memoryStart(){sequence=[];answer=[];round=0;score=0;$('arena').innerHTML='<div style="width:100%"><div class="hint" id="memInfo">Watch the pattern</div><div class="memory-grid" id="memGrid"></div></div>';let grid=$('memGrid');for(let i=0;i<9;i++){let b=document.createElement('button');b.className='mem';b.setAttribute('aria-label','Tile '+(i+1));b.onclick=()=>memoryTap(i);grid.appendChild(b)}nextRound()}
+function flashTile(i,ms=380){let b=$('memGrid').children[i];b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),ms)}
+function nextRound(){round++;answer=[];sequence.push(Math.floor(Math.random()*9));$('memInfo').textContent='Round '+round+' — watch closely';$('gameScore').textContent='LEVEL '+round;let idx=0;let show=()=>{if(!started)return;if(idx>=sequence.length){phase='input';$('memInfo').textContent='Your turn! Repeat the pattern.';return}flashTile(sequence[idx++]);timer=setTimeout(show,650)};phase='show';timer=setTimeout(show,500)}
+function memoryTap(i){if(!started||phase!=='input')return;flashTile(i,180);answer.push(i);let pos=answer.length-1;if(answer[pos]!==sequence[pos]){score=round-1;setBest('memory',score);finish('Pattern broken! You reached level '+round+'. Correct rounds: '+score+'.');refresh();return}if(answer.length===sequence.length){score=round;setBest('memory',score);$('memInfo').textContent='Correct! Get ready…';phase='pause';timer=setTimeout(nextRound,700)}}
+function buttonStart(){let left=15;score=0;$('arena').innerHTML='<div style="position:absolute;inset:0" id="buttonField"><div class="hint" style="position:absolute;top:12px;left:0;right:0">Catch it!</div><button class="target" id="target">TAP ME</button></div>';$('target').onclick=()=>{if(!started)return;score++;$('gameScore').textContent='TAPS '+score;moveTarget()};moveTarget();timer=setInterval(()=>{left--;$('gameStatus').textContent=left+'s LEFT';if(left<=0){setBest('button',score);finish('Time! You caught the button '+score+' times.');refresh()}},1000)}
+function moveTarget(){let f=$('buttonField'),b=$('target');if(!f||!b)return;let maxX=Math.max(0,f.clientWidth-b.offsetWidth-10),maxY=Math.max(35,f.clientHeight-b.offsetHeight-10);b.style.left=(10+Math.random()*maxX)+'px';b.style.top=(35+Math.random()*(maxY-35))+'px'}
+function shareScore(){let text=shareText; if(navigator.share){navigator.share({title:'THE CHALLENGE',text}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>$('result').textContent='Challenge text copied! Send it to a friend.').catch(()=>$('result').textContent=text)}else{$('result').textContent=text}}
+refresh();
+</script>
+</body>
+</html>
